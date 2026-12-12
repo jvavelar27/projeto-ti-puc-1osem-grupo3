@@ -1,0 +1,6 @@
+variavel,fator,taxa_sem_fator_pct,taxa_com_fator_pct
+HighBP,Pressao alta,4.118024728859311,16.47355024855507
+HighChol,Colesterol alto,4.887431634140832,15.571005009712707
+Smoker,Historico de tabagismo,6.436495182539627,13.165455467297619
+Stroke,Historico de AVC,8.199253866254704,38.25301204819277
+PhysActivity,Atividade fisica,13.913536269430052,7.972071696540225
