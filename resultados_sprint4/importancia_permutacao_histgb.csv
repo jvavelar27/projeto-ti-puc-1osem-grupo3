@@ -1,0 +1,13 @@
+atributo,queda_pr_auc
+GenHlth,0.0824
+Age,0.0736
+Stroke,0.0466
+Sex,0.0329
+HighChol,0.0218
+HighBP,0.0174
+DiffWalk,0.0117
+Diabetes_012,0.0093
+Smoker,0.0082
+Income,0.003
+PhysHlth,0.0003
+BMI,0.0001

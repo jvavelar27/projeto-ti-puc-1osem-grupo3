@@ -1,0 +1,4 @@
+modelo,pr_auc_cv_padrao,pr_auc_cv_ajustado,pr_auc_cv_desvio,melhores_params
+Árvore de Decisão,0.3106,0.3546,0.0089,"{""criterion"": ""gini"", ""max_depth"": 10, ""min_samples_leaf"": 100}"
+Regressão Logística,0.3716,0.3717,0.0089,"{""C"": 0.01, ""class_weight"": null}"
+Gradient Boosting,0.3752,0.3756,0.01,"{""min_samples_leaf"": 20, ""max_leaf_nodes"": 31, ""max_iter"": 200, ""learning_rate"": 0.05, ""l2_regularization"": 10}"

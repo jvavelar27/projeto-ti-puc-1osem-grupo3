@@ -1,0 +1,27 @@
+{
+  "Arvore": {
+    "limiar": 0.7200000000000002,
+    "params": {
+      "criterion": "gini",
+      "max_depth": 10,
+      "min_samples_leaf": 100
+    }
+  },
+  "RegLog": {
+    "limiar": 0.19,
+    "params": {
+      "C": 0.01,
+      "class_weight": null
+    }
+  },
+  "HistGB": {
+    "limiar": 0.7200000000000002,
+    "params": {
+      "min_samples_leaf": 20,
+      "max_leaf_nodes": 31,
+      "max_iter": 200,
+      "learning_rate": 0.05,
+      "l2_regularization": 10
+    }
+  }
+}

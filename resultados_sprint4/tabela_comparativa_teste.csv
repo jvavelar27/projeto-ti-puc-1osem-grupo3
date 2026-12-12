@@ -1,0 +1,10 @@
+modelo,configuracao,limiar,acuracia,precisao,recall,f1,roc_auc,pr_auc
+Árvore de Decisão,Sprint 3 (padrão),0.5,73.89,23.12,76.21,35.47,82.14,30.91
+Árvore de Decisão,Ajustado,0.5,73.13,23.27,80.64,36.12,83.79,34.73
+Árvore de Decisão,Ajustado + limiar,0.72,85.47,33.14,53.34,40.88,83.79,34.73
+Regressão Logística,Sprint 3 (padrão),0.5,75.41,24.82,79.37,37.82,84.62,36.11
+Regressão Logística,Ajustado,0.5,90.68,52.22,12.28,19.89,84.61,36.11
+Regressão Logística,Ajustado + limiar,0.19,85.64,33.72,54.3,41.61,84.61,36.11
+Gradient Boosting,Sprint 3 (padrão),0.5,73.6,23.8,81.86,36.87,84.88,37.02
+Gradient Boosting,Ajustado,0.5,73.57,23.83,82.21,36.95,84.93,37.14
+Gradient Boosting,Ajustado + limiar,0.72,85.91,34.4,54.68,42.23,84.93,37.14
