@@ -38,7 +38,7 @@ Doenças cardiovasculares são um problema importante de saúde pública e estã
 
 O problema investigado é **identificar quais características presentes na base aparecem com maior frequência entre pessoas que relatam doença cardíaca coronariana ou infarto** e avaliar até que ponto algoritmos de aprendizado de máquina conseguem reconhecer esse perfil a partir dessas características.
 
-**Público-alvo.** (i) Estudantes e docentes de Ciência de Dados e áreas afins, que usam o trabalho para entender o fluxo completo de um projeto (exploração → preparação → modelagem → avaliação); (ii) profissionais e pesquisadores de saúde pública e epidemiologia, que usam os resultados de forma exploratória; (iii) gestores de programas de prevenção, interessados em saber quais fatores aparecem mais associados ao desfecho. O trabalho **não** se destina a pacientes nem ao autodiagnóstico. O detalhamento de personas e do mapa de *stakeholders* está em [`resultados_sprint2-1/report.md`](resultados_sprint2-1/report.md).
+**Público-alvo.** (i) Estudantes e docentes de Ciência de Dados e áreas afins, que usam o trabalho para entender o fluxo completo de um projeto (exploração → preparação → modelagem → avaliação); (ii) profissionais e pesquisadores de saúde pública e epidemiologia, que usam os resultados de forma exploratória; (iii) gestores de programas de prevenção, interessados em saber quais fatores aparecem mais associados ao desfecho. O trabalho **não** se destina a pacientes nem ao autodiagnóstico. O detalhamento de personas e do mapa de *stakeholders* está em [`docs/relatorios_parciais/report.md`](docs/relatorios_parciais/report.md).
 
 **Escopo e delimitações.** O projeto usa apenas a base escolhida, com foco na variável `HeartDiseaseorAttack`. Não se fazem diagnósticos médicos, recomendações de tratamento nem afirmações de causa e efeito. O diabetes, tema original da base, entra apenas como um dos fatores explicativos. Uma segunda base (BRFSS 2021), citada no planejamento inicial, não foi utilizada, para manter os experimentos simples e reprodutíveis.
 
@@ -100,19 +100,19 @@ O **alvo** é `HeartDiseaseorAttack` (0 = não relatou; 1 = relatou doença coro
 
 ## 4. Análise exploratória dos dados
 
-*(Sprint 2. Código e figuras em [`resultados_sprint2-1/`](resultados_sprint2-1/).)*
+*(Sprint 2. Código e figuras em [`resultados_sprint2_3/`](resultados_sprint2_3/).)*
 
 **Distribuição do alvo.** 23.893 registros (**9,42%**) relatam o histórico e 229.787 (90,58%) não. A base é, portanto, **desbalanceada**: um classificador que respondesse sempre "não" teria cerca de 90,6% de acurácia e recall zero. Por isso a acurácia não é usada isoladamente neste trabalho.
 
-![Distribuição do alvo](resultados_sprint2-1/figuras/01_distribuicao_alvo.png)
+![Distribuição do alvo](resultados_sprint2_3/figuras/01_distribuicao_alvo.png)
 
 **IMC.** Média 28,38, mediana 27, desvio padrão 6,61, mínimo 12 e máximo 98. O histograma mostra uma cauda longa de valores muito altos (466 registros do treino têm IMC acima de 70, o que sugere erros de autorrelato).
 
-![Histograma do IMC](resultados_sprint2-1/figuras/02_histograma_imc.png)
+![Histograma do IMC](resultados_sprint2_3/figuras/02_histograma_imc.png)
 
 **Faixa etária.** A proporção de pessoas com histórico cresce de forma praticamente monótona com a idade: de cerca de 0,5% na faixa 1 (18–24 anos) a 24,0% na faixa 13 (80 anos ou mais).
 
-![Percentual por faixa etária](resultados_sprint2-1/figuras/03_idade_porcentagem.png)
+![Percentual por faixa etária](resultados_sprint2_3/figuras/03_idade_porcentagem.png)
 
 **Comparação entre grupos.** A tabela mostra o percentual com histórico cardíaco em cada grupo da base completa:
 
@@ -128,13 +128,13 @@ O **alvo** é `HeartDiseaseorAttack` (0 = não relatou; 1 = relatou doença coro
 
 Também crescem com o desfecho: o diabetes (7,2% sem diabetes, 14,3% com pré-diabetes e 22,3% com diabetes), os dias de saúde física ruim (6,6% com 0 dias a 24,2% com 30 dias) e a pior percepção de saúde geral (2,2% em `GenHlth` = 1 a 34,0% em `GenHlth` = 5). A renda tem relação inversa (15,8% a 18,6% nas rendas mais baixas contra 5,1% na mais alta). A escolaridade segue padrão parecido (de 19,2% no nível 2 a 6,6% no nível 6) e é correlacionada com a renda (0,45), por isso foi removida na seleção de atributos.
 
-![Comparação de fatores](resultados_sprint2-1/figuras/04_comparacao_fatores.png)
+![Comparação de fatores](resultados_sprint2_3/figuras/04_comparacao_fatores.png)
 
 **Leitura.** Há diferenças grandes entre os grupos, mas elas **não provam que uma característica provoca a outra**: idade, por exemplo, está associada a quase todos os fatores ao mesmo tempo. Isso motiva o uso de modelos multivariados, que avaliam os fatores em conjunto.
 
 ## 5. Seleção de atributos, preparação e transformação dos dados
 
-*(Sprint 3. Script: [`resultados_sprint2-1/preprocessamento_sprint3.py`](resultados_sprint2-1/preprocessamento_sprint3.py); tabelas `sprint3_*.csv`.)*
+*(Sprint 3. Script: [`resultados_sprint2_3/preprocessamento_sprint3.py`](resultados_sprint2_3/preprocessamento_sprint3.py); tabelas `sprint3_*.csv`.)*
 
 **Regra metodológica.** Todas as transformações aprendem seus parâmetros (medianas, percentis, médias e desvios) **somente com o conjunto de treino**, dentro de um `Pipeline` do scikit-learn, e só depois são aplicadas ao teste, o que evita vazamento de dados. O *split* é fixo: 80% treino (202.944 registros) e 20% teste (50.736), estratificado pelo alvo, com `random_state=42`.
 
@@ -154,7 +154,7 @@ Também crescem com o desfecho: o diabetes (7,2% sem diabetes, 14,3% com pré-di
 
 **Conjunto final (12 atributos):** `HighBP`, `HighChol`, `BMI` (winsorizado), `Smoker`, `Stroke`, `GenHlth`, `Age`, `Sex`, `Income`, `DiffWalk`, `PhysHlth` (log) e `Diabetes_012`.
 
-![Seleção de atributos](resultados_sprint2-1/figuras/s3_03_selecao_atributos.png)
+![Seleção de atributos](resultados_sprint2_3/figuras/s3_03_selecao_atributos.png)
 
 **Efeito do pré-processamento.** Repetindo o treinamento da Sprint 2 e acrescentando uma técnica por vez (teste único, mesmos hiperparâmetros):
 
@@ -372,10 +372,10 @@ O ajuste de hiperparâmetros (Sprint 4) está no notebook [`Sprint_4_grupo3.ipyn
 | Pasta / arquivo | Conteúdo |
 |---|---|
 | `dados/` | Bases originais (BRFSS 2015) e `preprocessados/` (treino e teste transformados) |
-| `resultados_sprint2-1/` | Sprints 2 e 3: relatório parcial, figuras, tabelas e `preprocessamento_sprint3.py` |
+| `resultados_sprint2_3/` | Sprints 2 e 3: figuras, tabelas e `preprocessamento_sprint3.py` |
 | `Sprint_4_grupo3.ipynb`, `resultados_sprint4/` | Sprint 4: notebook, modelos ajustados, tabelas e figuras |
 | `scripts/`, `resultados_sprint5/` | Sprint 5: scripts de reprodução, tabelas e figuras da análise final |
-| `documentacao_sprint4.md` | Documentação parcial da Sprint 4 |
+| `docs/relatorios_parciais/` | Relatório parcial das Sprints 2 e 3 (`report.md` e `.pdf`) e documentação da Sprint 4 |
 | `relatorio_final.md` / `.pdf` | Este relatório |
 
 ## 12. Referências

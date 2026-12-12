@@ -15,7 +15,6 @@ Saúde geral percebida, idade, AVC, sexo, colesterol alto e pressão alta são o
 ```
 .
 ├── relatorio_final.md / .pdf      Relatório final (Sprint 5)
-├── documentacao_sprint4.md        Documentação parcial da Sprint 4
 ├── README.md                      Este arquivo
 ├── requirements.txt               Dependências Python
 ├── Sprint_4_grupo3.ipynb          Notebook: ajuste de hiperparâmetros, limiar, métricas e figuras (Colab)
@@ -27,7 +26,8 @@ Saúde geral percebida, idade, AVC, sexo, colesterol alto e pressão alta são o
 ├── scripts/
 │   ├── 01_preparar_dados.py       Gera as tabelas pré-processadas
 │   └── 02_analise_final.py        Reproduz os modelos finais e gera a análise da Sprint 5
-├── resultados_sprint2-1/          Sprints 2 e 3: relatório parcial, figuras, tabelas e preprocessamento_sprint3.py
+├── docs/relatorios_parciais/      Relatório parcial das Sprints 2 e 3 (report.md e .pdf) e documentacao_sprint4.md
+├── resultados_sprint2_3/          Sprints 2 e 3: figuras, tabelas e preprocessamento_sprint3.py
 ├── resultados_sprint4/            Sprint 4: tabelas, figuras, modelos ajustados (.joblib) e configuração final
 └── resultados_sprint5/            Sprint 5: conferência, bootstrap, subgrupos, curva de ganho e figuras
 ```
@@ -59,7 +59,7 @@ Reajusta os três modelos com os hiperparâmetros e limiares de `resultados_spri
 **3. Pré-processamento e experimentos das Sprints 2 e 3** (opcional):
 
 ```bash
-python resultados_sprint2-1/preprocessamento_sprint3.py dados/diabetes_012_health_indicators_BRFSS2015.csv
+python resultados_sprint2_3/preprocessamento_sprint3.py dados/diabetes_012_health_indicators_BRFSS2015.csv
 ```
 
 Regera as tabelas `sprint3_*.csv` e as figuras `figuras/s3_*.png`.
