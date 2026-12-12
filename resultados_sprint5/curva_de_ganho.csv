@@ -1,0 +1,16 @@
+modelo,pct_populacao_revisada,pct_positivos_encontrados,precisao_no_topo,lift
+Árvore de Decisão,5,23.6,44.4,4.71
+Árvore de Decisão,10,40.1,37.8,4.01
+Árvore de Decisão,20,62.4,29.4,3.12
+Árvore de Decisão,30,77.9,24.4,2.6
+Árvore de Decisão,50,92.3,17.4,1.85
+Regressão Logística,5,24.3,45.7,4.86
+Regressão Logística,10,41.1,38.7,4.11
+Regressão Logística,20,64.8,30.5,3.24
+Regressão Logística,30,79.1,24.8,2.64
+Regressão Logística,50,92.9,17.5,1.86
+Gradient Boosting,5,24.5,46.1,4.9
+Gradient Boosting,10,41.5,39.1,4.15
+Gradient Boosting,20,65.4,30.8,3.27
+Gradient Boosting,30,79.3,24.9,2.65
+Gradient Boosting,50,93.6,17.6,1.87

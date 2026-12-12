@@ -1,0 +1,7 @@
+comparacao,metrica,diferenca_media,ic95_inf,ic95_sup,zero_dentro_do_ic
+Gradient Boosting − Regressão Logística,F1 (limiar final),0.63,0.13,1.1,False
+Gradient Boosting − Regressão Logística,PR-AUC,1.01,0.62,1.42,False
+Gradient Boosting − Árvore de Decisão,F1 (limiar final),1.37,0.73,2.0,False
+Gradient Boosting − Árvore de Decisão,PR-AUC,2.42,1.89,2.92,False
+Regressão Logística − Árvore de Decisão,F1 (limiar final),0.74,-0.09,1.46,True
+Regressão Logística − Árvore de Decisão,PR-AUC,1.41,0.76,2.02,False

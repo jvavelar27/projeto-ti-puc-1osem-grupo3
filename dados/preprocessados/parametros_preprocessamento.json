@@ -1,0 +1,8 @@
+{
+  "BMI_p1": 18.0,
+  "BMI_p99": 50.0,
+  "n_treino": 202944,
+  "n_teste": 50736,
+  "prevalencia_treino": 0.09418361715547147,
+  "prevalencia_teste": 0.09419347209082309
+}

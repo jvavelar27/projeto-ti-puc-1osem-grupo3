@@ -1,0 +1,4 @@
+modelo,limiar,verdadeiros_negativos,falsos_positivos,falsos_negativos,verdadeiros_positivos
+Árvore de Decisão,0.72,40814,5143,2230,2549
+Regressão Logística,0.19,40857,5100,2184,2595
+Gradient Boosting,0.72,40975,4982,2166,2613

@@ -1,0 +1,4 @@
+modelo,limiar,acuracia,precisao,recall,f1,roc_auc,pr_auc,f1_sprint4,dif_f1
+Árvore de Decisão,0.72,85.47,33.14,53.34,40.88,83.79,34.73,40.88,0.0
+Regressão Logística,0.19,85.64,33.72,54.3,41.61,84.61,36.11,41.61,0.0
+Gradient Boosting,0.72,85.91,34.4,54.68,42.23,84.93,37.14,42.23,0.0
