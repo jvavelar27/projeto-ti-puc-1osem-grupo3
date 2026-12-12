@@ -1,0 +1,7 @@
+Flavio Caetano Costa: O que mais me chamou atenção foi ver que o Gradient Boosting, que é o modelo mais sofisticado, ficou só 0,6 ponto de F1 na frente da Regressão Logística. Eu esperava uma diferença bem maior. No fim, o que mais mudou o resultado foi a escolha do limiar, não o algoritmo. Também achei curioso o IMC quase não pesar nos modelos.
+
+João Vitor Avelar Marçal: Nesta sprint ficou claro para mim que olhar só uma métrica engana. No limiar de 0,5 a gente achava 80% dos casos, mas só 1 a cada 4 alertas estava certo. Com o limiar ajustado a precisão sobe para uns 34%, mas o recall cai para 55%. A curva de ganho me pareceu a forma mais honesta de apresentar o modelo: os 20% de maior risco concentram 65% dos casos.
+
+Lucas Albuquerque Ramos Moreira e Matos: Gostei de a gente ter conferido os ganhos com validação cruzada e bootstrap. Alguns ganhos que pareciam bons num teste só, como o da árvore na Sprint 3, não se confirmaram. Isso me ensinou a desconfiar de melhoras pequenas. Também me pareceu importante lembrar que "saúde geral" pode ser consequência da doença e não só causa, então não dá para falar em causalidade.
+
+Gabriel de Castro Sodré: A parte que mais me marcou foi a análise de erros. O modelo quase não acerta em quem tem menos de 40 anos (recall de 6%) nem em quem se declara com saúde excelente (18%), porque essas pessoas não têm os sinais que ele aprendeu. Isso mostra que o limite está nos dados, e não só no modelo. Os fatores que apareceram, como idade, saúde geral, AVC, colesterol e pressão alta, batem com o que a gente já esperava.
